@@ -1,0 +1,26 @@
+services:
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    networks:
+      - mlops
+
+  streamlit:
+    build:
+      context: ./streamlit_app
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8501"
+    networks:
+      - mlops
+    depends_on:
+      - fastapi
+    environment:
+      API_URL: http://fastapi:8000
+
+networks:
+  mlops:
+    driver: bridge
