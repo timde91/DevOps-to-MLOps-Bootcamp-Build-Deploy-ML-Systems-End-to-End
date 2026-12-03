@@ -1,5 +1,6 @@
 services:
   fastapi:
+    image: tide91/mlops-fatapi:latest
     build:
       context: .
       dockerfile: Dockerfile
@@ -9,6 +10,7 @@ services:
       - mlops
 
   streamlit:
+    image: tide91/mlops-streamlit:latest
     build:
       context: ./streamlit_app
       dockerfile: Dockerfile
