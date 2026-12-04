@@ -11,9 +11,11 @@ on:
 jobs:
   e2e_workflow:
     runs-on: ubuntu-24.04
+    env:
+      PROJECT_DIR: S02 - Use Case and Environment Setup/house-price-predictor-main
     defaults:
       run:
-        working-directory: "S02 - Use Case and Environment Setup/house-price-predictor-main"
+        working-directory: ${{ env.PROJECT_DIR }}
     steps:
       - name: Checkout my code
         uses: actions/checkout@v7
@@ -80,5 +82,5 @@ jobs:
         with:
           push: true
           tags: tide91/mlops-fastapi:${{github.sha}}
-          context: "."
-          file: "Dockerfile"
+          context: ${{env.PROJECT_DIR}}
+          file: ${{env.PROJECT_DIR}}/Dockerfile
