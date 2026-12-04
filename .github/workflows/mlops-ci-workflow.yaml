@@ -48,6 +48,7 @@ jobs:
             mlflow server --host 0.0.0.0 \
             --backend-store-uri sqlite:///mlflow.db \
             --default-artifact-root /tmp/mlruns
+          docker ps
 
       - name: Train Model
         run: |
@@ -58,7 +59,8 @@ jobs:
           --mlflow-tracking-uri http://localhost:5555
 
       - name: Clean up MLFlow server
-        run:
+        run: |
+          docker ps
           docker stop mlflow-server
           docker rm mlflow-server
 
