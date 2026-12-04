@@ -82,7 +82,7 @@ jobs:
         with:
           push: true
           tags: |
-          tide91/mlops-fastapi:${{github.sha}}
-          tide91/mlops-fastapi:latest
+            tide91/mlops-fastapi:${{github.sha}}
+            tide91/mlops-fastapi:latest
           context: ${{env.PROJECT_DIR}}
           file: ${{env.PROJECT_DIR}}/Dockerfile
