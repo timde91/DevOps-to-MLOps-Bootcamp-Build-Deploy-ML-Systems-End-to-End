@@ -81,6 +81,8 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: tide91/mlops-fastapi:${{github.sha}}
+          tags: |
+          tide91/mlops-fastapi:${{github.sha}}
+          tide91/mlops-fastapi:latest
           context: ${{env.PROJECT_DIR}}
           file: ${{env.PROJECT_DIR}}/Dockerfile

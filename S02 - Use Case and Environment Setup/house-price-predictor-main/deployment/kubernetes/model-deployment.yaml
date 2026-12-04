@@ -16,7 +16,7 @@ spec:
         app: model
     spec:
       containers:
-      - image: tide91/mlops-fatapi:latest
+      - image: tide91/mlops-fastapi:latest
         name: mlops-fatapi
         ports:
         - containerPort: 8000
