@@ -10,8 +10,9 @@ spec:
       app: model
   namespaceSelector:
     matchNames:
-      - default  # or your namespace
+      - default 
   endpoints:
-    - port: "8000"  # or match name of your service port
-      path: /metrics
+    - port: metrics
+      path: /
       interval: 15s
+      scrapeTimeout: 10s
