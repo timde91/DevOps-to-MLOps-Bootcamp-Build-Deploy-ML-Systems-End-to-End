@@ -31,7 +31,7 @@ env:
 
 jobs:
   data-processing:
-    runs-on: ${{ env.WORKER_IMAGE  }}
+    runs-on: ${{ env.WORKER_IMAGE }}
     defaults:
       run:
         working-directory: ${{env.PROJECT_DIR}}
@@ -72,7 +72,7 @@ jobs:
         
   model-training:
     needs: data-processing
-    runs-on: ${{ env.WORKER_IMAGE  }}
+    runs-on: ${{ env.WORKER_IMAGE }}
     defaults:
       run:
         working-directory: ${{env.PROJECT_DIR}}
@@ -126,10 +126,10 @@ jobs:
         
   build-and-publish:
     needs: model-training
-    runs-on: ${{ env.WORKER_IMAGE  }}
+    runs-on: ${{ env.WORKER_IMAGE }}
     defaults:
       run:
-        working-directory: "S02 - Use Case and Environment Setup/house-price-predictor-main"
+        working-directory: ${{ env.PROJECT_DIR }}
     
     steps:
     - name: Checkout code
